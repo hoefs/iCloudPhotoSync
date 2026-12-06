@@ -3,7 +3,7 @@
 set -euo pipefail
 
 PKG_NAME="iCloudPhotoSync"
-PKG_VER="1.8.0"
+PKG_VER="2.0.0"
 PKG_REV="1"
 DISPLAY_NAME="iCloud Photo Sync"
 DESCRIPTION="Automatically mirrors your iCloud photo library to a Synology NAS."
@@ -48,7 +48,7 @@ else
     PIP_CMD=""
 fi
 if [ -n "$PIP_CMD" ]; then
-    $PIP_CMD install --target "$STAGE/lib/vendor" \
+    $PIP_CMD install --upgrade --target "$STAGE/lib/vendor" \
         --no-compile --no-deps \
         -r "$SRC_DIR/requirements-pure.txt" \
         2>&1 | sed 's/^/    /'
