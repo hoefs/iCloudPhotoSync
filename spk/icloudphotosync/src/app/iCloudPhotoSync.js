@@ -3026,7 +3026,8 @@ Ext.define("SYNO.SDS.iCloudPhotoSync.SyncSettings", {
 
             self.targetDirField.setValue(data.target_dir || "");
             var f = self._field.bind(self);
-            if (f("sync_interval")) f("sync_interval").setValue(data.sync_interval_hours || 6);
+            var syncInterval = parseInt(data.sync_interval_hours, 10);
+            if (f("sync_interval")) f("sync_interval").setValue(isNaN(syncInterval) ? 6 : syncInterval);
 
             if (data.photostream) {
                 if (f("ps_enabled")) f("ps_enabled").setValue(data.photostream.enabled !== false);
@@ -3054,10 +3055,12 @@ Ext.define("SYNO.SDS.iCloudPhotoSync.SyncSettings", {
     saveConfig: function () {
         if (!this.currentAccountId) return;
         var f = this._field.bind(this);
+        var syncInterval = f("sync_interval") ? parseInt(f("sync_interval").getValue(), 10) : 6;
+        if (isNaN(syncInterval)) syncInterval = 6;
 
         var configData = {
             target_dir: this.targetDirField.getValue(),
-            sync_interval_hours: parseInt(f("sync_interval") ? f("sync_interval").getValue() : 6, 10) || 6,
+            sync_interval_hours: syncInterval,
             photostream: {
                 enabled: f("ps_enabled") ? f("ps_enabled").getValue() : true,
                 folder_structure: f("ps_folder") ? f("ps_folder").getValue() : "year_month"
