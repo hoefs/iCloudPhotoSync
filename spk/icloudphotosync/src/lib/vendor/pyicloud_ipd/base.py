@@ -440,6 +440,7 @@ class PyiCloudService:
             "X-Apple-OAuth-Response-Mode": "web_message",
             "X-Apple-OAuth-Response-Type": "code",
             "X-Apple-OAuth-State": self.client_id,
+            "X-Apple-Frame-Id": self.client_id,
             "X-Apple-Widget-Key": WIDGET_KEY,
         }
         scnt = self.session_data.get("scnt")
